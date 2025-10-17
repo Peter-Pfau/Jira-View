@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jira-export build-number="902001" exportDate="2024-07-18T14:32:00.000+0000">
+  <projects>
+    <project id="10000" project-key="BROKEN" name="Broken Backup" lead="ghost">
+      <description>This file is intentionally malformed to test error handling.</description>
+      <!-- Missing closing tags for project and jira-export -->

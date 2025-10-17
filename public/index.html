@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jira Backup Import Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">Jira Backup Dashboard</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="refreshButton" title="Refresh Stats" aria-label="Refresh stats">
+            <span class="material-symbol" aria-hidden="true">↻</span>
+          </button>
+          <div class="menu-wrapper">
+            <button class="icon-button" id="kebabButton" aria-haspopup="true" aria-expanded="false" aria-controls="headerMenu">
+              <span class="material-symbol" aria-hidden="true">⋮</span>
+              <span class="sr-only">Open menu</span>
+            </button>
+            <div class="menu-panel" id="headerMenu" role="menu">
+              <button class="menu-item" data-action="open-import" role="menuitem">Configuration</button>
+              <button class="menu-item" data-action="download-sample" role="menuitem">Download Sample Backup</button>
+              <button class="menu-item" data-action="view-help" role="menuitem">Help &amp; Docs</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="hero">
+          <div>
+            <h1>Explore Jira backups with ease</h1>
+            <p>Import a Backup Jira XML, track key metrics, and search entities without restoring to a live Jira instance.</p>
+          </div>
+          <button class="primary-button" id="primaryImportButton">Import Backup</button>
+        </section>
+
+        <section class="metrics" id="metricsGrid" aria-live="polite">
+          <article class="metric-card">
+            <div class="metric-label">Issues Imported</div>
+            <div class="metric-value" data-metric="issues">—</div>
+            <div class="metric-subtext">Stories, bugs, tasks</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Projects Imported</div>
+            <div class="metric-value" data-metric="projects">—</div>
+            <div class="metric-subtext">Active &amp; archived</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Users Imported</div>
+            <div class="metric-value" data-metric="users">—</div>
+            <div class="metric-subtext">Active vs deactivated</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Custom Fields</div>
+            <div class="metric-value" data-metric="customFields">—</div>
+            <div class="metric-subtext">Schema &amp; options</div>
+          </article>
+        </section>
+
+        <section class="search-section">
+          <div class="search-bar">
+            <label class="sr-only" for="searchInput">Search Jira entities</label>
+            <input type="search" id="searchInput" placeholder="Search issues, projects, users or fields…" autocomplete="off" />
+            <select id="typeSelect" title="Filter by entity type" aria-label="Filter by entity type">
+              <option value="issues">Issues</option>
+              <option value="projects">Projects</option>
+              <option value="users">Users</option>
+              <option value="customFields">Custom Fields</option>
+            </select>
+            <input type="text" id="projectFilter" placeholder="Project key" aria-label="Filter by project key" />
+            <input type="text" id="statusFilter" placeholder="Issue status" aria-label="Filter by status" />
+            <button class="primary-button" id="searchButton">Search</button>
+          </div>
+          <div class="search-results" id="searchResults" aria-live="polite">
+            <div class="empty-state">
+              <h2>No data yet</h2>
+              <p>Import a backup to unlock search and insight cards.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="importModal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+        <header class="modal-header">
+          <h2 id="importModalTitle">Import Backup Jira XML</h2>
+          <button class="icon-button" id="closeModalButton" aria-label="Close import modal">
+            <span class="material-symbol" aria-hidden="true">✕</span>
+          </button>
+        </header>
+        <div class="modal-body">
+          <p class="modal-intro">
+            Select a Jira Backup XML or ZIP file. Files are parsed locally and never leave this environment.
+          </p>
+          <form id="importForm">
+            <label class="upload-dropzone" for="fileInput" id="dropzone">
+              <span class="dropzone-icon" aria-hidden="true">⬆</span>
+              <span class="dropzone-text">
+                Drag &amp; drop or <span class="linkish">browse</span> for your backup file
+              </span>
+              <input type="file" id="fileInput" name="file" accept=".xml,.zip" required />
+            </label>
+            <div class="progress-wrapper" id="progressWrapper" hidden>
+              <div class="progress-label">Processing backup…</div>
+              <div class="progress-bar">
+                <div class="progress-bar-fill" id="progressBar"></div>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button type="submit" class="primary-button">Start Import</button>
+              <button type="button" class="secondary-button" id="cancelImportButton">Cancel</button>
+            </div>
+          </form>
+          <div class="modal-footnote">
+            Need sample data? Use the “Download Sample Backup” option from the kebab menu.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="assertive"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

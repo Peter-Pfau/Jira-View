@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jira-export build-number="902001" exportDate="2024-07-18T14:32:00.000+0000">
+  <system-info>
+    <title>Jira Sample Backup</title>
+    <server-id>JIRA-SERVER-XYZ</server-id>
+    <base-url>https://jira.example.com</base-url>
+  </system-info>
+
+  <projects>
+    <project id="10000" project-key="MODERN" name="Modernization Initiative" lead="jsmith" url="https://jira.example.com/projects/MODERN">
+      <description>Migration to the new Jira Backup Import Dashboard.</description>
+      <project-type-key>software</project-type-key>
+      <assigneetype>PROJECT_LEAD</assigneetype>
+      <avatar>10324</avatar>
+      <components>
+        <component id="10100" name="Frontend" />
+        <component id="10101" name="Backend" />
+      </components>
+      <versions>
+        <version id="10200" name="MVP" released="false" archived="false" />
+        <version id="10201" name="Phase 2" released="false" archived="false" />
+      </versions>
+      <issue-security-schemes />
+      <workflow-scheme id="20000" name="Modern Workflow" />
+      <issue-type-scheme id="20100" name="Default Issue Type Scheme" />
+    </project>
+  </projects>
+
+  <users>
+    <user id="2000" username="jsmith" active="true" email="jsmith@example.com" fullname="Jordan Smith" />
+    <user id="2001" username="adoe" active="true" email="adoe@example.com" fullname="Avery Doe" />
+    <user id="2002" username="kpatel" active="false" email="kpatel@example.com" fullname="Kiran Patel" />
+  </users>
+
+  <customfields>
+    <customfield id="customfield_10010" name="Deployment Window" customfieldtypekey="com.atlassian.jira.plugin.system.customfieldtypes:datepicker">
+      <description>Target deployment date for the change.</description>
+    </customfield>
+    <customfield id="customfield_10011" name="Impact Area" customfieldtypekey="com.atlassian.jira.plugin.system.customfieldtypes:select">
+      <description>Primary area impacted by the work.</description>
+      <options>
+        <option id="1" value="UI/UX" />
+        <option id="2" value="Infrastructure" />
+        <option id="3" value="Security" />
+      </options>
+    </customfield>
+  </customfields>
+
+  <issues>
+    <issue id="30000" key="MODERN-1" project="MODERN" issuetype="Story" summary="Design dashboard card layout" assignee="adoe" reporter="jsmith" status="In Progress" created="2024-07-01T09:25:00.000+0000" updated="2024-07-17T15:10:00.000+0000">
+      <description>Craft modern card tiles with responsive design tokens.</description>
+      <priority name="High" />
+      <component id="10100" />
+      <fix-version id="10200" />
+      <customfields>
+        <customfield id="customfield_10010">
+          <customfieldvalues>
+            <customfieldvalue>2024-07-30</customfieldvalue>
+          </customfieldvalues>
+        </customfield>
+        <customfield id="customfield_10011">
+          <customfieldvalues>
+            <customfieldvalue>UI/UX</customfieldvalue>
+          </customfieldvalues>
+        </customfield>
+      </customfields>
+      <comments>
+        <comment id="40000" author="jsmith" body="Align cards with brand palette and motion spec." created="2024-07-02T11:05:00.000+0000" />
+      </comments>
+      <worklog>
+        <worklogentry id="50000" author="adoe" timeSpentSeconds="5400" started="2024-07-05T13:00:00.000+0000" comment="Built responsive grid prototype." />
+      </worklog>
+    </issue>
+    <issue id="30001" key="MODERN-2" project="MODERN" issuetype="Bug" summary="Fix parse failure for missing user" assignee="kpatel" reporter="adoe" status="Backlog" created="2024-07-03T10:45:00.000+0000" updated="2024-07-10T08:30:00.000+0000">
+      <description>Handle backups referencing deactivated users without breaking import.</description>
+      <priority name="Medium" />
+      <component id="10101" />
+      <customfields>
+        <customfield id="customfield_10010">
+          <customfieldvalues>
+            <customfieldvalue>2024-08-05</customfieldvalue>
+          </customfieldvalues>
+        </customfield>
+        <customfield id="customfield_10011">
+          <customfieldvalues>
+            <customfieldvalue>Infrastructure</customfieldvalue>
+          </customfieldvalues>
+        </customfield>
+      </customfields>
+    </issue>
+  </issues>
+</jira-export>
