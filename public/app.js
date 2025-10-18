@@ -214,6 +214,7 @@ const loadStats = async jobId => {
     const queryParam = jobId ? `?jobId=${encodeURIComponent(jobId)}` : '';
     const response = await fetch(`/api/stats${queryParam}`);
     if (!response.ok) {
+      state.jobId = null;
       renderStats(null);
       return null;
     }
@@ -223,6 +224,7 @@ const loadStats = async jobId => {
     return data;
   } catch (error) {
     console.error('Failed to load stats', error);
+    state.jobId = null;
     renderStats(null);
     return null;
   }
@@ -244,6 +246,11 @@ const performSearch = async () => {
 
   try {
     const response = await fetch(`/api/search?${params.toString()}`);
+    if (response.status === 404) {
+      state.jobId = null;
+      renderEmptyResults();
+      return;
+    }
     if (!response.ok) {
       throw new Error('Search failed');
     }
